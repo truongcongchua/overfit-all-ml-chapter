@@ -215,7 +215,7 @@ Hamming chỉ đếm khác hay giống, không quan tâm khác bao nhiêu. Ra 25
 \`\`\`math
 SSE = (4 + 9) + (0 + 1) + (4 + 16) = 34
 \`\`\`
-Ra 9.31 là do cộng khoảng cách mà không bình phương; ra 11.33 là do chia cho số điểm. Slide không chia.`, ref: 'Bài 8-9 tr.18, 20' },
+Ra 9.08 là do cộng khoảng cách mà không bình phương; ra 11.33 là do chia cho số điểm. Slide không chia.`, ref: 'Bài 8-9 tr.18, 20' },
 
     { id: 'ch08-q05', type: 'cloze', level: 2, tags: ['kmeans'],
       stem: 'Điền vào mã giả của K-means.',
@@ -394,16 +394,16 @@ Xác suất: 0.04;  0.16;  0.80
 Chính c_{1} có D = 0 nên không được chọn lại. Ra 0.13, 0.27, 0.60 là do dùng D thay vì D^{2}.`, ref: 'Bài 8-9 tr.32–33' },
 
     { id: 'ch08-q19', type: 'table', level: 3, tags: ['online', 'gradient'],
-      stem: 'Online K-means có hai tâm c_{1} = (0, 0), c_{2} = (10, 10). Ba điểm lần lượt tới: (4, 2) với γ = 0.5; (8, 6) với γ = 0.25; (6, 5) với γ = 0.2. Khoảng cách Euclid. Ghi vị trí hai tâm **sau cả ba điểm**.',
+      stem: 'Online K-means có hai tâm c_{1} = (0, 0), c_{2} = (10, 10). Ba điểm lần lượt tới: (4, 2) với γ = 0.5; (8, 6) với γ = 0.25; (8, 2.5) với γ = 0.2. Khoảng cách Euclid. Ghi vị trí hai tâm **sau cả ba điểm**.',
       corner: 'Tâm', rows: ['c_{1}', 'c_{2}'], cols: ['x', 'y'],
-      mode: 'num', tol: 0.01, answer: { '0|0': 2, '0|1': 1, '1|0': 8.8, '1|1': 8.2 },
+      mode: 'num', tol: 0.01, answer: { '0|0': 3.2, '0|1': 1.3, '1|0': 9.5, '1|1': 9 },
       explanation: `\`\`\`
 (4, 2): gần c1    c1 = (0, 0) + 0.5·(4, 2)        = (2, 1)
 (8, 6): gần c2    c2 = (10, 10) + 0.25·(-2, -4)   = (9.5, 9)
-(6, 5): tới c1: 16 + 16 = 32;  tới c2: 12.25 + 16 = 28.25  -> gần c2
-                  c2 = (9.5, 9) + 0.2·(-3.5, -4)  = (8.8, 8.2)
+(8, 2.5): tới c1: 36 + 2.25 = 38.25;  tới c2: 2.25 + 42.25 = 44.5  -> gần c1
+                  c1 = (2, 1) + 0.2·(6, 1.5)      = (3.2, 1.3)
 \`\`\`
-Nếu so (6, 5) với vị trí **ban đầu** của c_{2} (16 + 25 = 41) thì sẽ gán nhầm sang c_{1} và ra c_{1} = (2.8, 1.8).`, ref: 'Bài 8-9 tr.38–39' },
+Nếu so (8, 2.5) với vị trí **ban đầu** của hai tâm (70.25 và 60.25) thì sẽ gán nhầm sang c_{2} và ra c_{1} = (2, 1), c_{2} = (9.2, 7.7).`, ref: 'Bài 8-9 tr.38–39' },
 
     { id: 'ch08-q20', type: 'single', level: 3, tags: ['online', 'gradient'],
       stem: 'Dãy tốc độ học nào thỏa **cả hai** điều kiện Σ γ_{t} = ∞ và Σ γ_{t}^{2} < ∞ (t = 1, 2, 3, …)?',
@@ -624,7 +624,7 @@ Lần 2: {D,E}–A = (9 + 5)/2 = 7;  {D,E}–B = 11;  {D,E}–C = 13.5;  A–C =
 Lần 3: {A,D,E}–B = (11 + 10 + 12)/3 = 11;  {A,D,E}–C = (8 + 14 + 13)/3 = 11.67;  B–C = 15
 Lần 4: {A,B,D,E}–C = (8 + 15 + 14 + 13)/4 = 12.5
 \`\`\`
-Ra 13 ở lần 4 là do lấy trung bình của các trung bình thay vì của mọi cặp điểm.` },
+Lấy trung bình của các trung bình là sai: {A,D,E}–C thành (8 + 13.5)/2 = 10.75 < 11, nên gộp nhầm C ở lần 3 và ra 13 ở lần 4.` },
         { type: 'table', stem: 'Cắt để còn **k = 2** cụm. Cụm chứa **C** gồm những đối tượng nào theo từng kiểu liên kết?', corner: 'Liên kết', rows: ['Single', 'Complete', 'Average'], cols: ['Cụm chứa C'],
           mode: 'set', answer: { '0|0': '{A, C, D, E}', '1|0': '{A, C}', '2|0': '{C}' },
           explanation: `\`\`\`
@@ -837,7 +837,7 @@ Cùng dữ liệu, cùng khởi tạo nhưng thứ tự khác cho kết quả kh
       parts: [
         { type: 'table', stem: 'Xác suất được chọn làm c_{2}, làm tròn 3 chữ số.', corner: 'Điểm', rows: ['D', 'G'], cols: ['Xác suất'],
           mode: 'num', tol: 0.002, answer: { '0|0': 0.182, '1|0': 0.297 },
-          explanation: 'D^{2} = 0, 1, 1, 49, 65, 73, 80; tổng 269. P(D) = 49/269 = 0.182, P(G) = 80/269 = 0.297. Quên bình phương sẽ ra P(G) = 0.254.' },
+          explanation: 'D^{2} = 0, 1, 1, 49, 65, 73, 80; tổng 269. P(D) = 49/269 = 0.182, P(G) = 80/269 = 0.297. Quên bình phương sẽ ra P(G) = 0.259.' },
         { type: 'single', stem: 'Với u = 0.6, c_{2} là điểm nào?', options: [
           { id: 'a', text: 'F', why: 'Tổng dồn: tới D là 0.190, tới E là 0.431, tới F là 0.703 ≥ 0.6.' },
           { id: 'b', text: 'G', why: 'G có xác suất lớn nhất nhưng tổng dồn đã vượt 0.6 ngay ở F.' },

@@ -58,6 +58,6 @@ Số câu: khung chung **18–25 câu/bài**; bài nhóm 1 ([04](docs/04-content
   - [x] Bài 4 (M2) · [x] Bài 7 (M3) · [x] Bài 3 (M2) · [x] Bài 13 (M3)
   - [x] Bài 8-9 (M4) · [x] Bài 12 (M6) · [x] Bài 10 (M5) · [x] Bài 10.1 (M5)
   - [x] Bài 5 (M2) · [x] Bài 6 (M2) · [x] Bài 13.1 (M2)
-  - [ ] Bài 2 (M1) · [ ] Bài 1 (M1) · [ ] Bài 11 (M6)
+  - [x] Bài 2 (M1) · [x] Bài 1 (M1) · [x] Bài 11 (M6)
   - [ ] Tổng hợp liên bài từng module
 - [ ] C, D, E

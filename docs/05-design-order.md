@@ -21,4 +21,4 @@
 Đề cuối kỳ gần tới thì ưu tiên hết nhóm 1 trước, để 13, 10.1, 13.1 sau. Sau khi xong các bài của một module thì viết `design/moduleN.md`. Quy trình mỗi bài: [06](06-quy-trinh-thiet-ke-bai-tap.md).
 
 ## Việc kế tiếp
-Bài 4 đã xong nội dung (`design/ch04.md`, `web/data/ch04.js`). Bài 3 đã xong, gồm cả nâng cao (`design/ch03.md`, `design/ch03-nang-cao.md`, `web/data/ch03.js`). Bài 7 đã xong, gồm cả nâng cao (`design/ch07.md`, `design/ch07-nang-cao.md`, `web/data/ch07.js`). Bài 5 đã xong, gồm cả nâng cao (`design/ch05.md`, `design/ch05-nang-cao.md`, `web/data/ch05.js`). Bài 8-9 đã xong, gồm cả nâng cao (`design/ch08.md`, `design/ch08-nang-cao.md`, `web/data/ch08.js`). Bài 12 đã xong, gồm cả nâng cao (`design/ch12.md`, `design/ch12-nang-cao.md`, `web/data/ch12.js`). Các bài khác: xem checklist ở [PLAN.md](../PLAN.md).
+Cả 14 bài đã xong nội dung, gồm phần nâng cao; mỗi bài có `design/chNN.md`, `web/data/chNN.js` và `web/tools/check-chNN.js`. Blueprint Bài 1, 2, 11 do Claude tự duyệt theo yêu cầu, bạn chưa đọc. Còn lại: `design/moduleN.md` và phần tổng hợp liên bài, xem checklist ở [PLAN.md](../PLAN.md).

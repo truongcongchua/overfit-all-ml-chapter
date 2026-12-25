@@ -31,6 +31,10 @@ Ghi khi đọc toàn bộ slide ngày 25/12/2026. Cột "Căn cứ": **script** 
 | 8-9 tr.58 | `AgglomerativeClustering(affinity=…)` | tham số nay là `metric`; `affinity` báo TypeError | chạy thử |
 | 8-9 tr.57 | code ghi `method='complete'`, dendrogram cao khoảng 147 | độ cao complete-link không vượt đường kính dữ liệu (≈ 13); dữ liệu cùng phân bố cho complete 13.0, Ward 146.7, nên hình nhiều khả năng là Ward. Dấu nháy `’` trong code còn gây lỗi cú pháp | chạy thử |
 | 8-9 tr.33 | xác suất của K-means++ "tỉ lệ thuận với khoảng cách" | với **bình phương** khoảng cách (công thức tr.32 đúng) | đọc |
+| 1 tr.26 | tập học có x₁…x_N nhưng y₁…y_M | học có giám sát cần M = N, như tr.27 | đọc |
+| 2 tr.11, 12 | "Scrapping" | scraping (tr.6 viết đúng) | đọc |
+| 11 tr.22 | "Target **Date**" | Target **Data** | đọc |
+| 11 tr.24 | "volumn" | volume | đọc |
 
 ## 2. Diễn đạt dễ hiểu sai: phải tránh hỏi mập mờ
 | Bài, trang | Vấn đề | Khi ra đề |
@@ -98,6 +102,19 @@ Ghi khi đọc toàn bộ slide ngày 25/12/2026. Cột "Căn cứ": **script** 
 | 10.1 tr.11, 17 | trục tung đồ thị GMM lên tới 80–160, không phải mật độ đã chuẩn hóa | chỉ hỏi hình dạng, không hỏi giá trị |
 | 10.1 tr.17 | đặt mật độ nhiều đỉnh theo x cạnh ý "log-likelihood không lõm" | tính không lõm là theo θ; không suy từ hình này |
 | 12 tr.10, 18 | P(X∪Y) là hợp hai **tập mục**, không phải "X hoặc Y" | viết "giỏ có cả X và Y" |
+| 1 tr.27 và tr.36, 38 | yᵢ = y*(xᵢ) không có nhiễu, trong khi các trang sau nói dữ liệu có nhiễu | nói rõ có nhiễu hay không |
+| 1 tr.28 và 11 tr.15 | sentiment analysis khi thì đa nhãn, khi thì hai lớp | mô tả rõ mỗi mẫu có mấy nhãn |
+| 1 tr.38 | g "**might be** worse" trên tập học | định nghĩa Mitchell cần g kém hơn thật; đề chép định nghĩa đầy đủ |
+| 1 tr.18, 2 tr.4, 11 tr.22 | tỉ lệ công sức 70–90% (hoặc 19% + 60%) gán cho các phạm vi khác nhau | không hỏi con số |
+| 2 tr.10 | dùng một lần bầu cử làm bằng chứng mẫu lệch | dự báo 28.6% không sai chỉ vì sự kiện xảy ra; không hỏi như bằng chứng |
+| 2 tr.17, 21 | cùng ví dụ Age = 42 nhưng ngày sinh khác nhau (03/07/2010, 03/08/2020) | dùng một ngày sinh, ghi năm khảo sát |
+| 2 tr.19 và 11 tr.16 | gộp ngoại lai với nhiễu; bài sau nói hai thứ khác nhau | không hỏi "ngoại lai phải xóa" |
+| 2 tr.25 | z-score (x − x̄)/s không nói s chia gì; bảng số khớp với n − 1 (script) | ghi "s chia cho n − 1" |
+| 2 tr.25, 28–30 | dùng tf-idf, min-max mà không cho công thức | đề ghi tf, idf, cơ số log, công thức min-max |
+| 11 tr.7 | "Data make everything clearer" cạnh hai đường tìm kiếm | là ngoại suy; không hỏi như kết luận đúng |
+| 11 tr.16 | xếp phát hiện ngoại lai vào nhóm dự đoán | ghi "theo slide"; nhiều cách làm không cần nhãn |
+| 11 tr.28 | "phi cấu trúc tăng cực nhanh" | đúng về lượng (19.8 lần); tỉ trọng 76.0% → 74.8%, email tăng nhanh hơn (script) |
+| 11 tr.30 | ảnh 1024×1024 có ~1 triệu chiều | đúng với ảnh xám; RGB khoảng 3 triệu (script) |
 
 ## 3. Đánh số
 Mục lục trong slide dùng thứ tự cũ, xem [01](01-module-design.md).

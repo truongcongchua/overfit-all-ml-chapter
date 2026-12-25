@@ -1,6 +1,6 @@
 # Web ôn thi IT3190 – Nhập môn học máy và khai phá dữ liệu
 
-> **Trạng thái:** khung web và engine chạy được, đã có dữ liệu **Bài 3**, **Bài 4**. Nội dung chỉ thêm sau khi blueprint của bài được duyệt ([AGENTS.md](../AGENTS.md)).
+> **Trạng thái:** khung web và engine chạy được, đã có dữ liệu cả **14 bài**. Nội dung chỉ thêm sau khi blueprint của bài được duyệt ([AGENTS.md](../AGENTS.md)).
 
 ## Chạy thử
 Không cần cài đặt hay build: mở `web/index.html`, hoặc chạy server cục bộ từ thư mục gốc rồi mở <http://localhost:5173>:
@@ -26,19 +26,24 @@ web/
   js/renderers.js      hiển thị 6 loại câu
   js/app.js            router và màn hình
   data/_registry.js    sổ đăng ký dữ liệu
-  data/chNN.js         dữ liệu từng bài (đã có ch03, ch04, ch06, ch07, ch08, ch12, ch13-1)
+  data/chNN.js         dữ liệu từng bài (đủ 14 bài)
   tools/validate.js    kiểm schema và engine
   tools/ml.js          hàm tính dùng chung cho script kiểm
   tools/check-slides.js  kiểm số liệu trên slide
+  tools/check-ch01.js  kiểm đáp án Bài 1
+  tools/check-ch02.js  kiểm đáp án Bài 2
   tools/check-ch03.js  kiểm đáp án Bài 3
   tools/check-ch04.js  kiểm đáp án Bài 4
-  tools/check-ch13-1.js  kiểm đáp án Bài 13.1
-  tools/check-ch10.js  kiểm đáp án Bài 10
-  tools/check-ch10-1.js  kiểm đáp án Bài 10.1
+  tools/check-ch05.js  kiểm đáp án Bài 5
   tools/check-ch06.js  kiểm đáp án Bài 6
   tools/check-ch07.js  kiểm đáp án Bài 7
   tools/check-ch08.js  kiểm đáp án Bài 8-9
+  tools/check-ch10.js  kiểm đáp án Bài 10
+  tools/check-ch10-1.js  kiểm đáp án Bài 10.1
+  tools/check-ch11.js  kiểm đáp án Bài 11
   tools/check-ch12.js  kiểm đáp án Bài 12
+  tools/check-ch13.js  kiểm đáp án Bài 13
+  tools/check-ch13-1.js  kiểm đáp án Bài 13.1
   tools/_mau-check.js  mẫu script kiểm đáp án của một bài
 ```
 
@@ -95,13 +100,18 @@ Trường chung của câu: `id`, `type`, `level` (1–4), `tags`, `stem`, `code
 node web/tools/validate.js
 node web/tools/check-slides.js
 node web/tools/_mau-check.js
+node web/tools/check-ch01.js
+node web/tools/check-ch02.js
 node web/tools/check-ch03.js
 node web/tools/check-ch04.js
-node web/tools/check-ch13-1.js
-node web/tools/check-ch10.js
-node web/tools/check-ch10-1.js
+node web/tools/check-ch05.js
 node web/tools/check-ch06.js
 node web/tools/check-ch07.js
 node web/tools/check-ch08.js
+node web/tools/check-ch10.js
+node web/tools/check-ch10-1.js
+node web/tools/check-ch11.js
 node web/tools/check-ch12.js
+node web/tools/check-ch13.js
+node web/tools/check-ch13-1.js
 ```

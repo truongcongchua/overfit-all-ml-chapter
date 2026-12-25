@@ -26,14 +26,19 @@ web/
   js/renderers.js      hiển thị 6 loại câu
   js/app.js            router và màn hình
   data/_registry.js    sổ đăng ký dữ liệu
-  data/chNN.js         dữ liệu từng bài (đã có ch03, ch04, ch07)
+  data/chNN.js         dữ liệu từng bài (đã có ch03, ch04, ch06, ch07, ch08, ch12, ch13-1)
   tools/validate.js    kiểm schema và engine
   tools/ml.js          hàm tính dùng chung cho script kiểm
   tools/check-slides.js  kiểm số liệu trên slide
   tools/check-ch03.js  kiểm đáp án Bài 3
   tools/check-ch04.js  kiểm đáp án Bài 4
+  tools/check-ch13-1.js  kiểm đáp án Bài 13.1
+  tools/check-ch10.js  kiểm đáp án Bài 10
   tools/check-ch10-1.js  kiểm đáp án Bài 10.1
+  tools/check-ch06.js  kiểm đáp án Bài 6
   tools/check-ch07.js  kiểm đáp án Bài 7
+  tools/check-ch08.js  kiểm đáp án Bài 8-9
+  tools/check-ch12.js  kiểm đáp án Bài 12
   tools/_mau-check.js  mẫu script kiểm đáp án của một bài
 ```
 
@@ -92,6 +97,11 @@ node web/tools/check-slides.js
 node web/tools/_mau-check.js
 node web/tools/check-ch03.js
 node web/tools/check-ch04.js
+node web/tools/check-ch13-1.js
+node web/tools/check-ch10.js
 node web/tools/check-ch10-1.js
+node web/tools/check-ch06.js
 node web/tools/check-ch07.js
+node web/tools/check-ch08.js
+node web/tools/check-ch12.js
 ```

@@ -55,9 +55,9 @@ Số câu: khung chung **18–25 câu/bài**; bài nhóm 1 ([04](docs/04-content
 - [x] A: khung web, 6 loại câu, ô số
 - [x] Đọc toàn bộ 14 slide (580 trang), ghi lỗi slide
 - [ ] B0 + B theo thứ tự ở [05](docs/05-design-order.md):
-  - [x] Bài 4 (M2) · [x] Bài 7 (M3) · [x] Bài 3 (M2) · [ ] Bài 13 (M3)
-  - [ ] Bài 8-9 (M4) · [ ] Bài 12 (M6) · [ ] Bài 10 (M5) · [x] Bài 10.1 (M5)
-  - [x] Bài 5 (M2) · [x] Bài 6 (M2) · [ ] Bài 13.1 (M2)
+  - [x] Bài 4 (M2) · [x] Bài 7 (M3) · [x] Bài 3 (M2) · [x] Bài 13 (M3)
+  - [x] Bài 8-9 (M4) · [x] Bài 12 (M6) · [x] Bài 10 (M5) · [x] Bài 10.1 (M5)
+  - [x] Bài 5 (M2) · [x] Bài 6 (M2) · [x] Bài 13.1 (M2)
   - [ ] Bài 2 (M1) · [ ] Bài 1 (M1) · [ ] Bài 11 (M6)
   - [ ] Tổng hợp liên bài từng module
 - [ ] C, D, E

@@ -6,10 +6,18 @@ Ghi khi đọc toàn bộ slide ngày 25/12/2026. Cột "Căn cứ": **script** 
 | Bài, trang | Trên slide | Đúng ra | Căn cứ |
 |---|---|---|---|
 | 10 tr.38 | σ² ≈ 0.0015 | ≈ 0.0029 (chia n); ≈ 0.0032 nếu chia n−1. μ = 1.683 đúng | script |
+| 10 tr.28, 29, 37 | đường cong Gauss của dữ liệu chiều cao có đỉnh ≈ 10.3 | ≈ 7.38; hình vẽ với phương sai bằng một nửa giá trị MLE | script (đỉnh trên hình đọc bằng mắt) |
+| 10 tr.30 | đồ thị GMM có đỉnh ≈ 87 | không phải mật độ đã chuẩn hóa; với dữ liệu này đỉnh chỉ cỡ dưới 10 | script |
+| 10 tr.39, 42 | gọi là Naïve Bayes nhưng dùng Σ_c đầy đủ | giả định "naïve" (tr.46) đòi Σ_c chéo | đọc |
+| 10 tr.40 | argmax P(y₁…y_M \| D, θ) | biểu thức ngay dưới là log của phân bố **đồng thời** P(x, y \| θ); không có tiên nghiệm trên θ nên phần học là MLE | đọc |
 | 12 tr.20 | "Milk is in 2% of trans" | 30/1000 = 3% (dòng dưới cùng slide cũng ghi 3%) | script |
 | 12 tr.21 | CF(R) = (conf(X) − P[Y]) / (1 − P[Y]) | conf(**R**), vì confidence là của luật. Với conf(R) < P[Y], một số tài liệu dùng công thức khác | đọc |
 | 12 tr.17 | sinh luật từ tập phổ biến: cần kiểm **supp** ≥ minSupp | support đã chắc chắn đạt; cần kiểm **confidence** ≥ minConf (tr.18 làm đúng) | đọc |
 | 12 tr.28 | C₂ ghép từ cᵢ, cⱼ ∈ **C₁** | ghép từ **L₁** (chú thích và tr.30 đều nói mục phổ biến). Dùng C₁ sinh thừa ứng viên | script |
+| 12 tr.18 | A ⊆ A′ thì conf(A → I\A) **≥** conf(A → I\A′) | chiều ngược lại: conf(A → I\A) **≤** conf(A′ → I\A′), vì σ(A) ≥ σ(A′). Ví dụ ABC→D ≥ AB→CD ngay dưới thì đúng | script (`check-ch12.js`) |
+| 12 tr.39 | From "whole milk", To "beef", confidence 0.405 | là của beef → whole milk; chiều in trên slide chỉ 0.021/0.256 = 0.083 (tr.42). Lấy vế từ `frozenset` không có thứ tự | script (`check-ch12.js`, q30) |
+| 12 tr.28 | dòng tỉa ghi Cₖ₊₁.remove(**C**) | xóa ứng viên C ∪ {cᵢ} chứa tập con C không phổ biến | đọc |
+| 12 tr.27 | c **∈** basket | c **⊆** basket | đọc |
 | 6 tr.12 | ‖w‖ = √(w₁² + w₁² + … + w₁²) | √(w₁² + w₂² + … + wₙ²) | đọc |
 | 6 tr.47 | tanh(β⟨x·z⟩ − λ) = 1/(1 + e^…) | hai hàm khác nhau: tanh ∈ (−1, 1), logistic ∈ (0, 1) | script |
 | 8-9 tr.37 | Σᵢ [x**ₜ** − w(xᵢ)] trong bước gradient | chỉ số phải là x**ᵢ** | đọc |
@@ -21,6 +29,8 @@ Ghi khi đọc toàn bộ slide ngày 25/12/2026. Cột "Căn cứ": **script** 
 | 13 tr.15 | dropout của "Hilton" | Hinton | đọc |
 | 8-9 tr.53 | `from sklearn.cluster import Kmeans` | `KMeans`; bản trên slide báo ImportError | chạy thử |
 | 8-9 tr.58 | `AgglomerativeClustering(affinity=…)` | tham số nay là `metric`; `affinity` báo TypeError | chạy thử |
+| 8-9 tr.57 | code ghi `method='complete'`, dendrogram cao khoảng 147 | độ cao complete-link không vượt đường kính dữ liệu (≈ 13); dữ liệu cùng phân bố cho complete 13.0, Ward 146.7, nên hình nhiều khả năng là Ward. Dấu nháy `’` trong code còn gây lỗi cú pháp | chạy thử |
+| 8-9 tr.33 | xác suất của K-means++ "tỉ lệ thuận với khoảng cách" | với **bình phương** khoảng cách (công thức tr.32 đúng) | đọc |
 
 ## 2. Diễn đạt dễ hiểu sai: phải tránh hỏi mập mờ
 | Bài, trang | Vấn đề | Khi ra đề |
@@ -70,10 +80,24 @@ Ghi khi đọc toàn bộ slide ngày 25/12/2026. Cột "Căn cứ": **script** 
 | 13 tr.16 | "Likelihood" ghi dưới L | L là **âm** log-likelihood |
 | 13 tr.22 | nói λ quá nhỏ cũng xấu | bảng chỉ cho thấy phía λ lớn; không hỏi như kết luận từ bảng |
 | 10 tr.43 | "dùng MLE thì không cần tiên nghiệm P(c)" | hiểu là phân lớp theo likelihood; ghi rõ quy tắc quyết định |
+| 10 tr.39, 42 | GNB nhưng Σ_c đầy đủ | đề ghi "mỗi thuộc tính một phương sai riêng cho từng lớp (Σ chéo)" |
+| 10 tr.46 | ghi chú tiếng Việt về "naïve" thiếu "khi biết lớp" | luôn viết "độc lập **khi biết lớp**" |
+| 13.1 tr.4, 31 | xếp boosting vào "classifier stacking" | nghĩa là xếp nối tiếp; khác stacking ở tr.16 (tầng hai học từ dự đoán của tầng một) |
+| 13.1 tr.9 | mục tiêu của ensemble là giảm variance | boosting nhằm giảm bias (tr.33) |
+| 13.1 tr.36 | bộ yếu cần accuracy ≥ 55% | chỉ là ví dụ; điều kiện là ε < 0.5 |
+| 13.1 tr.40 | boosting "giảm ảnh hưởng của mẫu khó" | nó **tăng** trọng số mẫu khó; ý là giảm lỗi trên các mẫu đó |
+| 13.1 tr.50 | lỗi huấn luyện về 0 sau O(log n) vòng | cần mọi ε thấp hơn 0.5 một khoảng cố định (script `check-ch13-1.js`, q30) |
+| 13.1 tr.53 | "không giả định gì về bộ học yếu" | vẫn cần tốt hơn đoán ngẫu nhiên (tr.36, 50) |
 | 8-9 tr.40 | κ gọi là "tốc độ quên" nhưng κ lớn thì **nhớ lâu hơn** | hỏi theo công thức γₜ, không hỏi theo tên |
+| 8-9 tr.24 | "kết hợp kết quả" các lần chạy K-means | thường giữ lần có SSE nhỏ nhất; đề hỏi theo cách này |
+| 8-9 tr.26 | mẫu ngẫu nhiên "chứa ít nhiễu hơn" | ít hơn về số lượng; tỉ lệ trung bình không đổi |
+| 8-9 tr.29 | đồ thị đặt silhouette = 0 tại k = 1 | không định nghĩa với một cụm (scikit-learn báo ValueError) |
+| 8-9 tr.36 | K-means "không chạy được" với dữ liệu lớn | hiểu là tốn kém vì mỗi vòng duyệt hết dữ liệu |
+| 8-9 tr.37, 38 | gradient viết Σ(xᵢ − w), thiếu hệ số −2 | hệ số gộp vào γ; công thức cập nhật với dấu + là đúng |
 | 10.1 tr.10 | φₖ ở mẫu số của μ, Σ không ghi (t+1); bước E viết x thay cho xᵢ | dùng φₖ **mới**; đề ghi rõ phương sai theo μ vừa cập nhật |
 | 10.1 tr.11, 17 | trục tung đồ thị GMM lên tới 80–160, không phải mật độ đã chuẩn hóa | chỉ hỏi hình dạng, không hỏi giá trị |
 | 10.1 tr.17 | đặt mật độ nhiều đỉnh theo x cạnh ý "log-likelihood không lõm" | tính không lõm là theo θ; không suy từ hình này |
+| 12 tr.10, 18 | P(X∪Y) là hợp hai **tập mục**, không phải "X hoặc Y" | viết "giỏ có cả X và Y" |
 
 ## 3. Đánh số
 Mục lục trong slide dùng thứ tự cũ, xem [01](01-module-design.md).

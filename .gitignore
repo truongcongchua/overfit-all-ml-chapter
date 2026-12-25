@@ -1,0 +1,14 @@
+# Claude Code local config (giữ lại cấu hình chạy web)
+.claude/*
+!.claude/launch.json
+
+# Dependencies and logs
+node_modules/
+__pycache__/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

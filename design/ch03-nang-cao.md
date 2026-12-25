@@ -80,7 +80,7 @@ Bảng, scenario sẵn có. Thẻ mới: `hoi-quy`.
 
 ## 8. Cần bạn quyết định
 1. q34 (công thức LASSO một biến) và tl4 (Ridge là OLS trên dữ liệu thêm) đi quá slide một bước; đề cho sẵn công thức hoặc gợi ý, lời giải ghi "mở rộng ngoài slide". Giữ hay bỏ?
-2. Năm dạng câu trùng với Bài 13 (mục 10): giữ ở cả hai bài để ôn lặp, hay bỏ bớt một bên? Claude đang giữ.
+2. **Bạn đã quyết:** giữ cả hai bên năm dạng câu trùng với Bài 13 (q17, q28, q31, q32, q33; xem mục 10), để ôn lặp. Không đổi câu nào.
 3. Có tải bốn file nguồn vào `refs/` không?
 
 ## 9. Lịch sử sửa
@@ -88,6 +88,7 @@ Bảng, scenario sẵn có. Thẻ mới: `hoi-quy`.
 |---|---|---|---|
 | 1 | – | bản nháp | – |
 | 2 | các dòng "đã sửa" ở mục 10 | như bảng | Claude, theo ủy quyền |
+| 2 (không đổi câu) | – | ghi quyết định giữ năm dạng câu trùng với Bài 13 | bạn |
 
 ## 10. Kết quả rà soát
 Khung `assessment-validity-checker`; so với cả câu đã viết của Bài 4.
@@ -100,6 +101,6 @@ Khung `assessment-validity-checker`; so với cả câu đã viết của Bài 4
 | Vừa | q30 | số mẫu chẵn thì trung vị không duy nhất | dùng 5 mẫu | đã sửa |
 | Vừa | q28 | làm tròn w₁ còn 2 chữ số cho 13 | đề đòi giữ 4 chữ số | đã sửa |
 | Vừa | q33 | tính hai hệ 2×2 khá dài | cho sẵn định thức và tổng | đã sửa |
-| Vừa | q17, q28, q31, q32, q33 | cùng **dạng** với ch13-q16, q24, q26, q27, q21 (Bài 13 được viết song song ở phiên khác); dữ liệu và cách hỏi khác nhau | chưa sửa; xem mục 8 | chờ bạn |
+| Vừa | q17, q28, q31, q32, q33 | cùng **dạng** với ch13-q16, q24, q26, q27, q21 (Bài 13 được viết song song ở phiên khác); dữ liệu và cách hỏi khác nhau | giữ cả hai bên | bạn đã quyết, không đổi câu |
 | Nhẹ | nhiều câu, thẻ | khoảng trắng trong khối công thức bị web gộp; dấu gạch trên x bị lệch | dùng khoảng trắng rộng, viết x_{tb}, y_{tb} | đã sửa |
 | Nhẹ | tl3 | chỉ có 2 điểm validation | lời giải nêu đây là giới hạn của ví dụ | chấp nhận |

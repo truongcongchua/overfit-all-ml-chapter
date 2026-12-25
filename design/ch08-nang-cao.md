@@ -60,7 +60,7 @@ Chỉ đọc trên web, **không lưu file** vào `refs/`. Dữ liệu mọi câ
 **tl3 (MT3, 5; mức 4).** X = A(0,0), B(1,0), C(0,1), D(7,0), E(8,1), F(3,8), G(4,8); k = 3, c₁ = A. Chọn điểm đầu tiên có xác suất cộng dồn ≥ u, theo thứ tự A → G.
 - Lời giải: D² = 0, 1, 1, 49, 65, 73, 80, tổng 269; P(D) = 0.182, P(G) = 0.297; u = 0.6 → F. D² mới = 0, 1, 1, 49, 65, 0, 1, tổng 117; P(c₃ ở nhóm D, E) = 0.974; u = 0.5 → E. K-means dừng với SSE 2.83. Khởi tạo B, F, G dừng ở SSE 64.
 - Thang điểm: xác suất lần 1 3 · chọn tâm 2 · D² mới 2 · K-means và SSE 2 · so sánh 1. Cũng chấp nhận: phân số.
-- Sai lầm: quên bình phương → P(G) = 0.254; không cập nhật D sau c₂ → xác suất nhóm D, E 0.424.
+- Sai lầm: quên bình phương → P(G) = 0.259; không cập nhật D sau c₂ → xác suất nhóm D, E 0.424.
 
 **tl4 (MT4, 7; mức 4).** Điểm a..f tại 0, 3, 8, 14, 18, 27; single và complete, rồi cắt k = 2.
 - Lời giải: single 3, 4, 5, 6, 9; complete 3, 4, 8, 13, 27. Cụm chứa f: {f} và {d, e, f}. Silhouette của d: 0.327 và 0.177; trung bình cả tập 0.326 và 0.529.

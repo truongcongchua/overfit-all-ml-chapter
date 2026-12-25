@@ -73,7 +73,7 @@ Không có đề cũ IT3190. Chỉ ghi link, không lưu file vào `refs/`.
 | S26 | số vòng tỉ lệ với n | 2100 | q30 |
 
 ## 6. Kiểm đáp án
-Nháp Python: nhị thức; ma trận hiệp phương sai 8×8 cho q27; cộng dồn từng vòng cho q30; vét cạn mọi stump cho tl3; code q31 chạy trên scikit-learn 1.7.2, numpy 1.26.4 ra đúng kết quả của tl3. Script chính thức gộp vào `check-ch13-1.js`.
+Nháp Python: nhị thức; ma trận hiệp phương sai 8×8 cho q27; cộng dồn từng vòng cho q30; vét cạn mọi stump cho tl3; code q31 chạy trên scikit-learn 1.7.2, numpy 1.26.4 ra đúng kết quả của tl3. Script chính thức gộp vào [check-ch13-1.js](../web/tools/check-ch13-1.js): 651 phép kiểm cho cả bài đều qua; phá thử 10 chỗ trong đề và đáp án thì script bắt đủ 10.
 
 ## 7. Cách hiển thị, thẻ `tags` mới
 `ensemble`, `adaboost`, `bootstrap`, `stacking`, `random-subspace`, `nang-cao`. Mọi câu nâng cao mang thẻ `nang-cao`. q31: `max_depth=1`; `sample_weight=D`; `D[p != y].sum()`; `-a * y * p`; `a * p`.

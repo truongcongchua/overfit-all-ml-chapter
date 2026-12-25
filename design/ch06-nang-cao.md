@@ -60,7 +60,7 @@ Chỉ đọc để lấy **dạng đề**, không lưu file vào `refs/` (chưa 
 S18 LOO bằng lỗi huấn luyện (q29) · S19 chỉ cần K(x,x) ≥ 0 là kernel (q30) · S20 train 100% là tốt (q32) · S21 SVM không phụ thuộc thang đo (q33) · S22 mọi kiểu phạt xếp hạng như nhau (q34) · S23 chọn siêu tham số trên tập kiểm tra (q36) · S24 thêm điểm nào nghiệm cũng đổi (q37).
 
 ## 6. Kiểm đáp án
-Cùng script `check-ch06.js`: KKT cho q29, q33, q35, tl3, tl4; kiểm Gram xác định dương trên lưới điểm cho q30; q37 kiểm KKT với α mới bằng 0. Số liệu q32 từ scikit-learn 1.7.2, `numpy.random.default_rng(7)`, chạy một lần. Đối chiếu mọi nghiệm với `SVC`.
+Cùng script `check-ch06.js`: KKT cho q29, q33, q35, tl3, tl4; q30 so K với φ tường minh trên lưới điểm và kiểm hai phản ví dụ; q37 kiểm KKT với α mới bằng 0. Số liệu q32 từ scikit-learn 1.7.2, `numpy.random.default_rng(7)`, chạy một lần. Nghiệm trên dữ liệu đầy đủ của q29, q33, q35, tl3, tl4 đã đối chiếu với `SVC`; các tập con khi bỏ mẫu ở q29 chỉ kiểm bằng KKT.
 
 ## 7. Cách hiển thị, thẻ `tags` mới
 Thẻ mới: `svm`, `le-mem`. Không cần hình.

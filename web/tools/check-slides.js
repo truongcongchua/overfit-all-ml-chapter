@@ -85,4 +85,14 @@ near(m.macroP, (5 / 7 + 3 / 5 + 7 / 8) / 3, 1e-12, 'macro-P'); near(m.fp[0], 2, 
 { const X = [0.13, 1.02, 3, -2.5, 1.44, 5, -1.74, 7.5], Y = [-1, -0.17, 1.61, -2, 0.1, 3.36, -2.46, 5.56], mx = ml.mean(X), my = ml.mean(Y);
   const w1 = ml.sum(X.map((x, i) => (x - mx) * (Y[i] - my))) / ml.sum(X.map(x => (x - mx) ** 2));
   near(w1, 0.81, 0.005, 'L3 tr.14 w1'); near(my - w1 * mx, -0.78, 0.005, 'L3 tr.14 w0'); }
+// ---- L2 tr.17, 25: bảng chuẩn hóa khớp với s chia n-1, không khớp với n
+{ const z = (a, d) => a.map(x => (x - ml.mean(a)) / Math.sqrt(ml.variance(a, d)));
+  [[[13724, 14075, 23852, 90796, 29955, 247, 28541, 3395], [-0.416, -0.403, -0.060, 2.287, 0.154, -0.888, 0.104, -0.778], 'Population'],
+    [[40.24, 46.73, 40.72, 22.87, 28.84, 37.37, 28.9, 22.05], [0.748, 1.464, 0.801, -1.169, -0.511, 0.431, -0.504, -1.260], 'Under15']].forEach(([a, s, n]) => {
+    z(a, 1).forEach((v, i) => near(v, s[i], 0.001, 'L2 tr.25 ' + n + ' dòng ' + (i + 1))); ok(z(a, 0).some((v, i) => Math.abs(v - s[i]) > 0.05), 'L2 tr.25 ' + n + ': chia n không khớp'); }); }
+// ---- L11 tr.28: tỉ trọng dữ liệu phi cấu trúc không tăng, email tăng nhanh hơn (số đọc từ ảnh slide)
+{ const U = [11430, 226716], D = [1952, 32188], E = [1652, 44091], sh = j => U[j] / (U[j] + D[j] + E[j]);
+  near(sh(0), 0.760, 0.0005, 'L11 tr.28 tỉ trọng 2008'); near(sh(1), 0.748, 0.0005, 'L11 tr.28 tỉ trọng 2015'); ok(E[1] / E[0] > U[1] / U[0], 'L11 tr.28 email tăng nhanh hơn'); }
+// ---- L11 tr.30: 1024×1024 là ~1 triệu chiều chỉ với ảnh xám
+ok(1024 ** 2 === 1048576 && 3 * 1024 ** 2 === 3145728, 'L11 tr.30 số chiều ảnh');
 done();

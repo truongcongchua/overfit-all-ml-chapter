@@ -135,6 +135,28 @@
 | 12-13 | LiU bài 9 | Apriori với ràng buộc, FP-tree | 12 | – | không | ngoài slide | bỏ |
 | 12-14 | Fordham 4631, 1 | mục mua nhiều lần trong một giỏ | 12 | q28 | gián tiếp | tr.7 | thẻ 1 |
 | 12-15 | Fordham 4631, 6–7 | tính chất Apriori; ý nghĩa của luật confidence 100% | 12 | q05 | một phần | tr.15, 25 | phần "ngoại lệ 1%" chưa có |
+| 1-1 | CMU 10-601 hè 2025 | lỗi học gần 0, lỗi kiểm tra cao: tên hiện tượng, cách xử lý | 1 | q14, q16, tl2 | trực tiếp | trong slide tr.38–41 | |
+| 1-2 | CMU 10-601 hè 2025 | lỗi học, lỗi mới theo độ phức tạp | 1 | q15, q16 | trực tiếp | trong slide tr.39–40 | |
+| 1-3 | CMU 10-601 hè 2025 | yếu tố nào làm dễ overfitting hơn | 1 | q13, q20 | trực tiếp | trong slide tr.36, 38 | |
+| 1-4 | CMU 10-601 hè 2025 | không chọn mô hình theo lỗi huấn luyện | 1, 7 | tl2, ch07-q03 | trực tiếp | trong slide tr.37–38 | |
+| 1-5 | UiO IN3050 2020 | chọn giám sát, không giám sát, tăng cường cho tình huống | 1 | q04, q21 | một phần | tr.27–32; học tăng cường chỉ nêu tên ở tr.30 | bỏ phần tăng cường |
+| 1-6 | UiO IN3050 2020 | overfitting, bias và cách tránh | 1, 13 | q13, tl2 | một phần | trong slide tr.38, 41 | bias ở Bài 13 |
+| 1-7 | UiO IN3050 2020 | ngoại lai, đổi thang trong K-means | 2, 8-9 | ch02-q21, ch02-q22 | một phần | trong slide 2 tr.19, 25 | web hỏi với láng giềng gần nhất |
+| 2-1 | TSK 2.2 | kiểu thuộc tính (định danh, thứ tự, khoảng, tỉ lệ) | 2 | q08 | gián tiếp | ngoài slide | không làm |
+| 2-2 | TSK 2.3 | số khiếu nại làm thước đo hài lòng | 2 | q26 | trực tiếp | suy từ tr.23, 31 | |
+| 2-3 | TSK 2.6 | nhị phân hóa thuộc tính | 2 | q08 | một phần | trong slide tr.25 | |
+| 2-4 | TSK 2.8 | ma trận tài liệu – từ rất thưa | 2 | q16 | một phần | trong slide tr.28–29 | ở lời giải |
+| 2-5 | TSK 2.12 | nhiễu so với ngoại lai | 2, 11 | q18, ch11-q10, ch11-q17 | trực tiếp | trong slide 2 tr.19, 11 tr.16 | |
+| 2-6 | TSK 2.14 | chuẩn hóa trước khoảng cách Euclid | 2 | q22, q21 | trực tiếp | trong slide tr.25 | |
+| 2-7 | TSK 2.15 | lấy mẫu theo nhóm so với ngẫu nhiên | 2 | q23 | một phần | tr.8–9; trọng số nhóm ngoài slide | |
+| 2-8 | TSK 2.16 | ảnh hưởng của idf | 2 | q15, q24, tl2 | trực tiếp | trong slide tr.25, 29–30 | |
+| 2-9 | TSK 2.17–2.24 | Jaccard, cosine, tương quan, các độ đo tương tự | 2 | – | không | ngoài slide | bỏ |
+| 2-10 | HIL, bài tập 3 | min-max | 2 | q09, q10 | trực tiếp | tr.25 (không có công thức) | |
+| 2-11 | HIL, bài tập 3 | decimal scaling, làm trơn bằng trung bình khoảng | 2 | q12 | gián tiếp | ngoài slide | chỉ làm phần chia khoảng |
+| 11-1 | TSK 1.1 | việc nào là khai phá dữ liệu | 11 | q16 | trực tiếp | trong slide tr.8, 14 | |
+| 11-2 | TSK 1.2 | bốn kỹ thuật dùng cho máy tìm kiếm | 11 | q07 | một phần | trong slide tr.14–19 | tình huống khác |
+| 11-3 | TSK 1.3 | quyền riêng tư | 11 | – | không | ngoài slide | bỏ |
+| 11-4 | Fordham 4631, câu 6 | luật confidence 100% thường là điều đã biết | 11 | q21 | trực tiếp | trong slide tr.8, 22 | bù phần thiếu của 12-15 |
 
 ## Tóm tắt khoảng trống
 Đợt 1: 16 dạng; sau bổ sung có 8 trực tiếp, 2 một phần, 2 gián tiếp, 4 không. Bốn dạng "không": hai ngoài slide (E02, E16), hai thuộc bài khác (E13 → Bài 13, E14 → Bài 7). "Trực tiếp" chỉ nói cùng dạng bài, không bảo đảm cùng độ khó.
@@ -156,3 +178,5 @@
 Đợt Bài 8-9 (8-1 đến 8-14, 25/12/2026; chỉ đối chiếu phần phân cụm, đọc bản chữ, không xem hình, link ở [ch08-nang-cao.md](ch08-nang-cao.md) mục 0, không lưu file; cột "Đã có ở câu" tính cả câu nâng cao): 14 dạng: 6 trực tiếp, 3 một phần, 1 gián tiếp, 4 không. Trong bốn dạng "không": hai ngoài slide, một chuyển Bài 10.1, một không chấm tự động được (8-2).
 
 Đợt Bài 12 (12-1 đến 12-15, 25/12/2026; chỉ đọc bản chữ phần luật kết hợp của bốn nguồn, link ở [ch12-nang-cao.md](ch12-nang-cao.md) mục 0, không lưu file; cột "Đã có ở câu" tính cả câu nâng cao): 15 dạng: 6 trực tiếp, 5 một phần, 1 gián tiếp, 3 không (đều ngoài slide). Khoảng trống trong slide còn lại là gán nhãn trên **hình** dàn itemset.
+
+Đợt Bài 1, 2, 11 (1-1 đến 1-7, 2-1 đến 2-11, 11-1 đến 11-4, 25/12/2026; chỉ đọc bản chữ phần liên quan của năm nguồn, link ở mục 0 của [ch01-nang-cao.md](ch01-nang-cao.md), [ch02-nang-cao.md](ch02-nang-cao.md), [ch11-nang-cao.md](ch11-nang-cao.md), không lưu file; cột "Đã có ở câu" tính cả câu nâng cao): 22 dạng: 11 trực tiếp, 7 một phần, 2 gián tiếp, 2 không (đều ngoài slide). Chưa đối chiếu đề IT3190 thật.

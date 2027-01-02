@@ -2,14 +2,27 @@
    ctx: {resp, onChange, nested} */
 (function () {
   'use strict';
-  const { h, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
+  const { h, ico, icoHtml, withIco, md, esc, shuffle, highlight, LEVELS, TYPES } = U;
   const L = i => String.fromCharCode(65 + i);
 
   function feedback(q, res) {
     const cls = res.correct ? 'alert-success' : (res.score > 0 ? 'alert-warning' : 'alert-danger');
-    const title = res.correct ? '✓ Chính xác' : (res.score > 0 ? '≈ Đúng một phần (' + Math.round(res.score * 100) + '%)' : '✗ Chưa đúng');
+    const title = res.correct ? withIco('check-circle', 'Chính xác') : (res.score > 0 ? withIco('circle-half', 'Đúng một phần (' + Math.round(res.score * 100) + '%)') : withIco('x-circle', 'Chưa đúng'));
     const box = h('div', { class: 'fb alert ' + cls, role: 'status' }, h('h4', { class: 'alert-heading' }, title));
+    /* Bài tự luận: bài làm mẫu (chép được vào bài thi) đứng riêng, trước ghi chú đối chiếu. */
+    if (q.solution) box.append(h('section', { class: 'solution' },
+      h('h5', null, withIco('note-pencil', 'Bài làm mẫu')),
+      h('div', { html: md(q.solution) })));
+    if (q.solution && q.explanation) box.append(h('h5', null, 'Đối chiếu và chấm điểm'));
     if (q.explanation) box.append(h('div', { html: md(q.explanation) }));
+    if (q.answerMismatch) {
+      box.append(h('div', { class: 'mt-2 small text-warning-emphasis fw-medium' },
+        ico('warning'), ' Lưu ý đề gốc: file gốc đánh dấu ' + (q.sourceAnswer || []).map(x => x.toUpperCase()).join(', ') +
+        ' (không chính xác theo lý thuyết). ' + (q.note || '')));
+    } else if (q.note) {
+      box.append(h('div', { class: 'mt-2 small text-secondary' }, 'Ghi chú: ' + q.note));
+    }
+    if (q.answerImages) box.append(U.figures(q.answerImages));
     if (q.ref) box.append(h('div', { class: 'meta text-secondary' }, 'Nguồn: ' + q.ref));
     return box;
   }
@@ -49,7 +62,7 @@
           const isAns = ans.has(r.o.id), picked = sel.has(r.o.id);
           r.row.classList.remove('sel');
           if (isAns) r.row.classList.add('right'); else if (picked) r.row.classList.add('wrong');
-          if (r.o.why) { r.why.hidden = false; r.why.innerHTML = (isAns ? '✓ ' : '✗ ') + md(r.o.why); }
+          if (r.o.why) { r.why.hidden = false; r.why.innerHTML = (isAns ? icoHtml('check', 'Đúng') : icoHtml('x', 'Sai')) + ' ' + md(r.o.why); }
         });
       }
     };
@@ -134,23 +147,87 @@
     const byId = Object.fromEntries(q.items.map(i => [i.id, i]));
     let order = Array.isArray(ctx.resp) ? ctx.resp.slice() : shuffle(q.items.map(i => i.id));
     let touched = Array.isArray(ctx.resp);
-    let locked = false;
+    let locked = false, dragging = false;
     const list = h('ol', { class: 'ordlist' });
     const extra = h('div', { class: 'meta text-secondary', hidden: true });
     function paint() {
-      list.replaceChildren(...order.map((id, i) => h('li', null,
-        h('span', { class: 'k' }, (i + 1) + '.'),
-        h('span', { class: 'txt', html: md(byId[id].text) }),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Lên', disabled: locked || i === 0, onclick: () => move(i, -1) }, '▲'),
-        h('button', { type: 'button', class: 'btn btn-icon btn-sm', 'aria-label': 'Xuống', disabled: locked || i === order.length - 1, onclick: () => move(i, 1) }, '▼'))));
+      list.classList.toggle('sortable', !locked);
+      list.replaceChildren(...order.map((id, i) => {
+        const li = h('li', { 'data-id': id, tabindex: locked ? null : '0' },
+          locked ? null : h('span', { class: 'grip' }, ico('dots-six-vertical')),
+          h('span', { class: 'k' }, (i + 1) + '.'),
+          h('span', { class: 'txt', html: md(byId[id].text) }));
+        if (!locked) {
+          li.addEventListener('pointerdown', e => startDrag(e, li));
+          li.addEventListener('keydown', e => {
+            const d = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+            if (!d) return;
+            e.preventDefault();
+            const other = d < 0 ? li.previousElementSibling : li.nextElementSibling;
+            if (!other) return;
+            if (d < 0) li.after(other); else li.before(other);
+            commit();
+          });
+        }
+        return li;
+      }));
     }
-    function move(i, d) {
-      [order[i], order[i + d]] = [order[i + d], order[i]];
-      touched = true; paint(); ctx.onChange && ctx.onChange();
+    function renumber() {
+      Array.from(list.children).forEach((li, i) => { li.querySelector('.k').textContent = (i + 1) + '.'; });
+    }
+    function commit() {
+      order = Array.from(list.children).map(li => li.dataset.id);
+      renumber();
+      touched = true; ctx.onChange && ctx.onChange();
+    }
+    /* Chuột: nắm chỗ nào của dòng cũng được. Cảm ứng: chỉ nắm ở tay cầm, để vuốt trên chữ vẫn cuộn trang.
+       Chỉ dời các dòng xung quanh, không dời dòng đang kéo, vì gỡ nó khỏi DOM là mất luồng sự kiện con trỏ. */
+    function startDrag(e, li) {
+      if (locked || dragging || e.button !== 0 || (e.pointerType !== 'mouse' && !e.target.closest('.grip'))) return;
+      const grab = e.clientY - li.getBoundingClientRect().top, y0 = e.clientY;
+      let y = y0, ty = 0, moved = false, raf = 0;
+      dragging = true;
+      function place() {
+        const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+        const top = y - grab, bottom = top + li.offsetHeight;
+        let o;
+        while ((o = li.nextElementSibling) && bottom > mid(o)) li.before(o);
+        while ((o = li.previousElementSibling) && top < mid(o)) li.after(o);
+        ty += top - li.getBoundingClientRect().top;
+        li.style.transform = 'translateY(' + ty + 'px)';
+        renumber();
+      }
+      function tick() {   // giữ con trỏ sát mép màn hình thì trang tự cuộn
+        const edge = 60, d = y < edge ? y - edge : Math.max(0, y - (innerHeight - edge));
+        if (d) { window.scrollBy({ top: Math.max(-15, Math.min(15, d / 3)), behavior: 'instant' }); place(); }
+        raf = requestAnimationFrame(tick);
+      }
+      function onMove(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        y = ev.clientY;
+        if (!moved) {
+          if (Math.abs(y - y0) < 4) return;
+          moved = true; li.classList.add('dragging'); raf = requestAnimationFrame(tick);
+        }
+        place();
+      }
+      function end(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        cancelAnimationFrame(raf);
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', end);
+        document.removeEventListener('pointercancel', end);
+        dragging = false;
+        li.classList.remove('dragging'); li.style.transform = '';
+        if (moved && !locked) commit();
+      }
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', end);
+      document.addEventListener('pointercancel', end);
     }
     paint();
     return {
-      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Dùng nút ▲ ▼ để sắp xếp đúng thứ tự.'), list, extra),
+      el: h('div', null, h('div', { class: 'meta text-secondary' }, 'Kéo thả các dòng để sắp xếp đúng thứ tự (trên điện thoại: nắm ở ', ico('dots-six-vertical', 'tay cầm'), ').'), list, extra),
       get: () => touched ? order.slice() : null,
       press() {},
       reveal() {
@@ -194,11 +271,17 @@
     const el = h('div', { class: 'question' });
     if (!ctx.nested) {
       el.append(h('div', { class: 'badges-list' },
+        U.extBadge(q), U.advBadge(q),
         h('span', { class: 'badge ' + U.LEVEL_BADGE[q.level] }, LEVELS[q.level]),
         h('span', { class: 'badge' }, TYPES[q.type]),
-        h('span', { class: 'badge' }, DATA.label(q.chapter))));
+        h('span', { class: 'badge' }, DATA.label(q.chapter)),
+        q.bank === 'exam' ? h('span', { class: 'badge bg-purple-lt' }, 'Đề cũ') : null));
+    } else if (q.ext) {
+      el.append(h('div', { class: 'badges-list' }, U.extBadge(q)));
     }
     el.append(h('div', { class: 'stem', html: md(q.stem) }));
+    if (q.images) el.append(U.figures(q.images));
+    if (q.lookup) el.append(U.lookup(q.lookup));
     if (q.code && q.type !== 'cloze') el.append(h('div', { html: md('```' + (q.lang || 'python') + '\n' + q.code + '\n```') }));
     if (q.type === 'multi') el.append(h('div', { class: 'meta text-secondary' }, 'Chọn tất cả đáp án đúng.'));
     el.append(body.el);

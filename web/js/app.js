@@ -572,6 +572,8 @@
     const progress = h('div', { class: 'mb-3' });
     const actions = h('div', { class: 'btn-list' });
     const timer = h('span', { class: 'text-secondary' });
+    // Bảng công thức chỉ có khi luyện tập; kiểm tra và thi thử thì ẩn để điểm phản ánh đúng sức
+    const cheat = s.mode === 'practice' ? Cheat.drawer(() => { paintActions(); if (!cheat.open) actions.querySelector('[aria-controls=cheatDrawer]').focus(); }) : null;
     const updateTimer = () => {
       const elapsed = Date.now() - s.start;
       if (s.timeLimit > 0) {
@@ -610,6 +612,7 @@
         s.mode === 'practice' && !graded
           ? h('button', { type: 'button', class: 'btn btn-primary', disabled: !s.answered(s.idx), onclick: check }, 'Kiểm tra (Enter)') : null,
         h('button', { type: 'button', class: 'btn', onclick: () => { Store.toggleBookmark(q.id); paintActions(); } }, starLabel(Store.isBookmarked(q.id), 'Đã đánh dấu', 'Đánh dấu (B)')),
+        cheat ? h('button', { type: 'button', class: 'btn', 'aria-expanded': String(cheat.open), 'aria-controls': 'cheatDrawer', onclick: () => cheat.toggle(!cheat.open) }, withIco('function', 'Công thức')) : null,
         last
           ? h('button', { type: 'button', class: 'btn btn-primary', onclick: finish }, 'Nộp bài')
           : h('button', { type: 'button', class: s.mode === 'practice' && graded ? 'btn btn-primary' : 'btn', onclick: () => go(s.idx + 1) }, ['Câu tiếp ', ico('arrow-right')])
@@ -628,6 +631,7 @@
       } });
       holder.replaceChildren(h('div', { class: 'text-secondary mb-2' }, 'Câu ' + (i + 1) + '/' + s.questions.length), ctrl.el);
       if (s.results[i]) ctrl.reveal(s.results[i]);
+      if (cheat) cheat.setQuestion(q);
       paintNav(); paintActions(); persist();
     }
     function check() {
@@ -666,7 +670,8 @@
           h('div', { class: 'card-header' }, h('h3', { class: 'card-title' }, 'Danh sách câu'), h('div', { class: 'card-actions' }, timer)),
           h('div', { class: 'card-body' }, progress, nav),
           h('div', { class: 'card-footer' },
-            h('button', { type: 'button', class: 'btn btn-primary w-100', onclick: finish }, 'Nộp bài')))))));
+            h('button', { type: 'button', class: 'btn btn-primary w-100', onclick: finish }, 'Nộp bài'))))),
+      cheat ? cheat.el : null));
     teardown = () => { clearInterval(tick); document.removeEventListener('keydown', onKey); };
     go(Math.min(s.idx, s.questions.length - 1));
   }
@@ -872,6 +877,7 @@
       case 'exams': return examsPage();
       case 'config': return config(arg ? +arg : null);
       case 'export': return exportPage();
+      case 'cheatsheet': return show(page('Công thức', 'Công thức', Cheat.body()));
       case 'quick': return quick(arg);
       case 'chapters': return chaptersPage();
       case 'chapter': return chapterQuiz(+arg, sub);

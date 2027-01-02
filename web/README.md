@@ -13,6 +13,7 @@ Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web
 - Kiến thức theo bài, kèm "Lỗi hay nhầm"; quiz lọc theo bài, mức độ, loại câu, nguồn.
 - 4 mức độ; luyện tập (đáp án ngay) hoặc kiểm tra (chấm cuối bài); thi thử 40 câu; ôn câu sai; đánh dấu; thống kê; giữ nhiều bài làm dở.
 - **Đề cũ:** làm trọn từng đề theo thứ tự gốc. **Trộn đề:** chọn nguồn, bài, số câu từng mức, khử câu trùng; xuất PDF, Markdown, JSON.
+- **Công thức:** 91 mục theo bài, tìm kiếm, lọc mục nên thuộc (★), in A4 hai cột; khi luyện tập mở được ngay cạnh câu hỏi, khi kiểm tra và thi thử thì ẩn.
 - Tiến độ trong `localStorage`; sáng/tối; phím tắt `1`–`9`, `Enter`, `B`.
 
 ## Cấu trúc
@@ -27,15 +28,18 @@ web/
   js/quiz-engine.js    chấm điểm, so khớp ô bảng, phiên làm bài
   js/renderers.js      hiển thị 6 loại câu
   js/exporter.js       in và xuất đề
+  js/cheatsheet.js     trang Công thức và bảng mở cạnh câu hỏi
   js/app.js            router và màn hình
   data/_registry.js    sổ đăng ký dữ liệu
   data/_figures.js     ảnh và bảng dùng chung
   data/chNN.js         dữ liệu từng bài (đủ 14 bài)
+  data/cheatsheet.js   công thức 14 bài và k-NN
   data/exams/*.js      đề cũ, sinh từ quiz-json/, không sửa tay
   tools/validate.js    kiểm schema và engine
   tools/build-exams.js   sinh data/exams từ quiz-json
   tools/check-exams.js   kiểm đề cũ
   tools/ml.js          hàm tính dùng chung cho script kiểm
+  tools/check-cheatsheet.js  kiểm công thức và ví dụ
   tools/check-slides.js  kiểm số liệu trên slide
   tools/check-ch01.js  kiểm đáp án Bài 1
   tools/check-ch02.js  kiểm đáp án Bài 2

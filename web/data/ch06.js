@@ -566,7 +566,7 @@ J bằng L_{D}: giá trị gốc và đối ngẫu trùng nhau tại nghiệm, m
         { id: 'd', text: 'K = x·z − 1', why: 'K(0, 0) = −1, nhưng ⟨φ(0) · φ(0)⟩ = ‖φ(0)‖² không thể âm.' },
         { id: 'e', text: 'K = −(x − z)²', why: 'K(x, x) = 0 buộc φ(x) = 0 với mọi x, khi đó K phải luôn bằng 0; nhưng K(0, 1) = −1.' }
       ], answer: ['a', 'b', 'c'],
-      explanation: 'Muốn chứng minh hợp lệ: chỉ ra φ. Muốn bác bỏ: tìm mâu thuẫn với tính chất của tích vô hướng, vd K(x, x) ≥ 0 hoặc |K(x, z)|² ≤ K(x, x)·K(z, z). Phương án e cho thấy chỉ kiểm K(x, x) ≥ 0 là chưa đủ. Slide tr.47 ghi θ ∈ R cho kernel đa thức; phương án d (θ = −1, d = 1) cho thấy θ âm có thể hỏng. **Mở rộng ngoài slide:** điều kiện đầy đủ là định lý Mercer, slide chỉ nêu tên. Do Claude soạn.', ref: 'Bài 6 tr.45–47' },
+      explanation: 'Muốn chứng minh hợp lệ: chỉ ra φ. Muốn bác bỏ: tìm mâu thuẫn với tính chất của tích vô hướng, vd K(x, x) ≥ 0 hoặc |K(x, z)|² ≤ K(x, x)·K(z, z). Hàm −(x − z)² cho thấy chỉ kiểm K(x, x) ≥ 0 là chưa đủ. Slide tr.47 ghi θ ∈ R cho kernel đa thức; hàm x·z − 1 (θ = −1, d = 1) cho thấy θ âm có thể hỏng. **Mở rộng ngoài slide:** điều kiện đầy đủ là định lý Mercer, slide chỉ nêu tên. Do Claude soạn.', ref: 'Bài 6 tr.45–47' },
 
     { id: 'ch06-q31', type: 'table', level: 3, tags: ['svm', 'kernel'],
       stem: 'Chỉ dùng K, không viết ra φ, hãy tính **bình phương khoảng cách** ‖φ(x) − φ(z)‖² trong không gian đặc trưng. Làm tròn 3 chữ số nếu cần.\n• **(1)** RBF K = e^{−‖x − z‖^{2} / (2σ)}, σ = 2, x = (0, 1), z = (2, 1)\n• **(2)** K = (⟨x · z⟩ + 1)², x = (1, 0), z = (0, 2)',
@@ -672,7 +672,7 @@ B5. Giữ C, thử 10 giá trị σ trên 200 mẫu kiểm tra, báo cáo accura
       ], answer: ['a', 'b'],
       explanation: `Gán α = 0 cho mẫu mới. Nếu y·f ≥ 1 thì mọi điều kiện KKT vẫn thỏa, mà KKT là điều kiện **đủ** (tr.21), nên nghiệm cũ vẫn tối ưu. Nếu y·f < 1 thì nghiệm cũ vi phạm ràng buộc, buộc phải đổi.
 
-Tiêu chí là y·f < 1, không phải “bị phân lớp sai”: phương án a được phân đúng mà vẫn làm đổi siêu phẳng. Theo ý “thử xóa hoặc thêm điểm” trong tài liệu SVM của MIT; dữ liệu do Claude soạn.`, ref: 'Bài 6 tr.20–21' },
+Tiêu chí là y·f < 1, không phải “bị phân lớp sai”: điểm (2, 1.25) được phân đúng mà vẫn làm đổi siêu phẳng. Theo ý “thử xóa hoặc thêm điểm” trong tài liệu SVM của MIT; dữ liệu do Claude soạn.`, ref: 'Bài 6 tr.20–21' },
 
     { id: 'ch06-tl3', type: 'scenario', essay: true, level: 4, tags: ['svm', 'le-mem'],
       stem: '**Tự luận nâng cao.** Dữ liệu một chiều, 6 mẫu. Lớp −: x = 0, 2, 2 (hai mẫu cùng giá trị 2). Lớp +: x = 3, 8, 9. Điểm 3 nằm lạc lõng, có thể là nhiễu. Khảo sát nghiệm của SVM lề mềm theo C.',

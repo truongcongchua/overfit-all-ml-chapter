@@ -564,8 +564,8 @@ g_{B} = −1.099 − 9/8 − 0 − 2.531 = −4.75
 **Cũng chấp nhận:** bỏ hằng số chung −ln 2π; tính bằng tích mật độ thay vì tổng log; hậu nghiệm lệch ở chữ số thứ ba do làm tròn.
 **Sai lầm hay gặp:** chia n − 1 khi tính phương sai; bỏ φ (ra 0.531).`, ref: 'Bài 10 tr.39–43, 46' },
 
-    { id: 'ch10-tl2', type: 'scenario', essay: true, level: 3, tags: ['naive-bayes', 'map'],
-      stem: '**Tự luận.** Phân lớp văn bản bằng Multinomial Naïve Bayes, lớp **T** (Thể thao) và **K** (Kinh tế). Dùng **làm trơn cộng 1** (mở rộng ngoài slide):\nθ_{cj} = (số lần từ j trong lớp c + 1) / (tổng số từ của lớp c + V), với V = 4 là cỡ từ điển. φ là tỉ lệ **văn bản**. Văn bản mới có vectơ đếm z = (bóng 1, đội 0, giá 1, vốn 1).',
+    { id: 'ch10-tl2', ext: 'part', type: 'scenario', essay: true, level: 3, tags: ['naive-bayes', 'map'],
+      stem: '**Tự luận.** Phân lớp văn bản bằng Multinomial Naïve Bayes, lớp **T** (Thể thao) và **K** (Kinh tế). Dùng **làm trơn cộng 1**:\nθ_{cj} = (số lần từ j trong lớp c + 1) / (tổng số từ của lớp c + V), với V = 4 là cỡ từ điển. φ là tỉ lệ **văn bản**. Văn bản mới có vectơ đếm z = (bóng 1, đội 0, giá 1, vốn 1).',
       lang: 'none',
       code: `Văn_bản  bóng  đội  giá  vốn  Lớp
 d1         2    1    0    0    T
@@ -669,7 +669,7 @@ Hai cột:  0.2 · 0.6^{2} / (0.2 · 0.6^{2} + 0.8 · 0.2^{2}) = 0.072/0.104 = 0
         { id: 'd', text: 'Tìm lại hiệp phương sai của x_{1} và x_{2} trong từng lớp của dữ liệu huấn luyện', why: 'Mô hình không lưu đại lượng này; nó giả định hiệp phương sai trong lớp bằng 0.' },
         { id: 'e', text: 'Kiểm tra x_{1} và x_{2} có thật sự độc lập khi biết lớp hay không', why: 'Độc lập có điều kiện là điều mô hình **giả định**. Muốn kiểm tra phải có dữ liệu.' }
       ], answer: ['a', 'b', 'c'],
-      explanation: 'GNB mô tả cả phân bố đồng thời P(x, c), nên từ đó suy ra được phân bố biên và có điều kiện bằng quy tắc tổng và tích. Mô hình chỉ học P(lớp | x) thì không làm được (a) và (b). Nhưng mô hình không cho biết điều nó đã giả định là đúng hay sai.\n\nTheo dạng câu “mô hình sinh” của CMU 10-601 xuân 2009 và 10-315 xuân 2023, nội dung viết mới.', ref: 'Bài 10 tr.22, 25, 39, 43' },
+      explanation: 'GNB mô tả cả phân bố đồng thời P(x, c), nên từ đó suy ra được phân bố biên và có điều kiện bằng quy tắc tổng và tích. Mô hình chỉ học P(lớp | x) thì không sinh được mẫu mới và không tính được mật độ p(x_{1}, x_{2}). Nhưng mô hình không cho biết điều nó đã giả định là đúng hay sai.\n\nTheo dạng câu “mô hình sinh” của CMU 10-601 xuân 2009 và 10-315 xuân 2023, nội dung viết mới.', ref: 'Bài 10 tr.22, 25, 39, 43' },
 
     { id: 'ch10-q35', type: 'table', level: 3, tags: ['mle', 'nang-cao'],
       stem: 'Thời gian chờ x ≥ 0 (phút) được giả định có mật độ f(x | λ) = λ · e^{−λx} với λ > 0. Quan sát i.i.d.: 1, 2, 3, 6. Tìm ước lượng MLE của λ (3 chữ số) và giá trị log-likelihood tại đó (log tự nhiên, 2 chữ số). Cho ln 3 ≈ 1.0986.',
@@ -702,8 +702,8 @@ Lớp B: ( 2, -1)  ( 1, -2)  (-2,  1)  (-1,  2)`,
       ],
       explanation: 'Thông tin phân biệt hai lớp nằm hoàn toàn ở **tương quan trong lớp**, đúng thứ mà giả định naïve bỏ đi. Slide tr.39–42 viết Σ_{c} tổng quát, còn tr.46 nêu giả định độc lập có điều kiện: hai cách này là hai mô hình khác nhau. Đánh đổi: Σ đầy đủ cần nhiều dữ liệu hơn (xem câu đếm tham số). Câu do Claude soạn.', ref: 'Bài 10 tr.39, 42, 46' },
 
-    { id: 'ch10-q37', type: 'single', level: 4, tags: ['naive-bayes', 'nang-cao'],
-      stem: 'MNB làm trơn bằng cách cộng α vào mọi số đếm: θ_{cj} = (N_{cj} + α)/(N_{c} + αV) (mở rộng ngoài slide). Lớp A có số đếm từ (8, 2, 0), lớp B có (1, 3, 6); φ_{A} = 1/3, φ_{B} = 2/3. Văn bản z = (2, 0, 0). Với α = 1 mô hình chọn A. Tăng α tới **rất lớn** thì sao?',
+    { id: 'ch10-q37', ext: 'part', type: 'single', level: 4, tags: ['naive-bayes', 'nang-cao'],
+      stem: 'MNB làm trơn bằng cách cộng α vào mọi số đếm: θ_{cj} = (N_{cj} + α)/(N_{c} + αV). Lớp A có số đếm từ (8, 2, 0), lớp B có (1, 3, 6); φ_{A} = 1/3, φ_{B} = 2/3. Văn bản z = (2, 0, 0). Với α = 1 mô hình chọn A. Tăng α tới **rất lớn** thì sao?',
       options: [
         { id: 'a', text: 'Chuyển sang chọn B, vì mọi θ tiến tới 1/3 và quyết định chỉ còn theo φ', why: 'Số đếm bị α lấn át, hai lớp có cùng θ, chỉ còn φ_{B} > φ_{A}.' },
         { id: 'b', text: 'Vẫn chọn A, vì cộng cùng một số vào mọi ô không đổi tỉ lệ giữa các lớp', why: 'Cộng cùng một số có đổi tỉ lệ: 8 so với 1 thành (8 + α) so với (1 + α), tiến tới 1.' },

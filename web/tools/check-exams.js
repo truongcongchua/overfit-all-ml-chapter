@@ -78,5 +78,9 @@ ok(par === 270 && right(Q('e09-q125')).includes('270') && !right(Q('e09-q125')).
 });
 ok(right(Q('e05-q16')) === 'Ridge có nghiệm duy nhất', 'e05-q16');
 
+/* 3. Câu lặp giữa các đề phải cùng dạng chấm và cùng đáp án: MLE và "giảm C" từng lệch nhau */
+['e03-q24', 'e08-q22', 'e09-q057', 'e06-q22', 'e09-q104', 'e01-q26'].forEach(id => ok(Q(id).answer.length === 1 && /^(học một mô hình từ|learn a model from)/i.test(right(Q(id))), id + ': MLE'));
+['e01-q12', 'e03-q36', 'e07-q32', 'e08-q30', 'e09-q078', 'e09-q135'].forEach(id => ok(Q(id).type === 'multi' && Q(id).answer.length === 2 && /giảm khả năng overfitting/i.test(right(Q(id))) && /ít nhạy cảm/.test(right(Q(id))), id + ': giảm C'));
+
 if (errs.length) { console.error('LỖI (' + errs.length + '):\n- ' + errs.join('\n- ')); process.exit(1); }
 console.log('ALL CHECKS PASSED. (' + n + ' phép kiểm)');

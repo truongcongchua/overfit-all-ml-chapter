@@ -853,7 +853,7 @@ DATA.addExam({
         {
           "id": "b",
           "text": "ước lượng khả năng cực đại của một mô hình",
-          "why": "Đúng: MLE cực đại hóa hàm hợp lý L(θ; D) = P(D | θ), qua đó ước lượng giá trị khả năng cực đại của mô hình trên dữ liệu."
+          "why": "Sai: MLE tìm bộ tham số làm cực đại hàm khả năng P(D | θ); mục đích không phải là ước lượng giá trị khả năng cực đại của mô hình."
         },
         {
           "id": "c",
@@ -873,10 +873,9 @@ DATA.addExam({
       ],
       "partial": true,
       "answer": [
-        "b",
         "d"
       ],
-      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm bộ tham số θ cực đại hóa hàm khả năng P(D | θ), qua đó dùng để học một mô hình từ tập huấn luyện (d) và ước lượng khả năng cực đại của mô hình đó (b). Lưu ý: trong ảnh gốc tích xanh (a, b, d) kèm dấu '?', trong đó (a) bị tích thừa.",
+      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm bộ tham số θ cực đại hóa hàm khả năng P(D | θ), tức là dùng để học một mô hình từ tập huấn luyện. Lưu ý: cách viết \"ước lượng khả năng cực đại của một mô hình\" khá mập mờ; ở đây chấm là sai, thống nhất với các đề khác có cùng câu này.",
       "ref": "final-exam-ML.pdf, tr.22"
     },
     {
@@ -1137,7 +1136,7 @@ DATA.addExam({
     {
       "id": "e08-q30",
       "chapter": 6,
-      "type": "single",
+      "type": "multi",
       "level": 2,
       "tags": [
         "exam-08",
@@ -1155,12 +1154,12 @@ DATA.addExam({
         {
           "id": "b",
           "text": "giảm khả năng overfitting",
-          "why": "Đúng: giảm C làm giảm trọng số phạt sai số trên tập huấn luyện và ưu tiên tối đa hóa độ rộng lề 2/||w||, giúp mô hình đơn giản hơn và giảm overfitting."
+          "why": "Đúng: giảm C làm giảm trọng số phạt vi phạm lề và ưu tiên cực tiểu hóa ||w||^{2}, lề rộng hơn nên giảm khả năng overfitting."
         },
         {
           "id": "c",
           "text": "ít nhạy cảm với ngoại lai (outliers)",
-          "why": "Về mặt toán học, giảm C cũng làm mô hình ít nhạy cảm hơn với ngoại lai vì giảm phạt lên ξ_{i}; tuy nhiên trong câu chọn 1 này, đáp án trọng tâm về hiệu chỉnh là (b) giảm khả năng overfitting."
+          "why": "Đúng: khi C nhỏ, các biến bù ξ_{i} bị phạt nhẹ hơn nên điểm ngoại lai ít kéo lệch siêu phẳng quyết định."
         },
         {
           "id": "d",
@@ -1168,10 +1167,12 @@ DATA.addExam({
           "why": "Sai: giảm C ưu tiên cực tiểu hóa ||w||^{2} nên độ rộng lề 2/||w|| lớn hơn, không nhỏ hơn."
         }
       ],
+      "partial": true,
       "answer": [
-        "b"
+        "b",
+        "c"
       ],
-      "explanation": "Trong hàm mục tiêu ||w||^{2} + C · ∑_{i} ξ_{i}, giảm C làm giảm mức phạt đối với các vi phạm lề và nhấn mạnh vào cực tiểu hóa ||w||^{2} (tăng lề 2/||w||), nhờ đó giảm khả năng overfitting (b). Lưu ý: đề gốc thiết kế dạng chọn 1, dù về mặt lý thuyết (c) 'ít nhạy cảm với ngoại lai' cũng là hệ quả đúng khi giảm C.",
+      "explanation": "Giảm C làm giảm mức phạt vi phạm lề và tăng vai trò của việc cực tiểu hóa ||w||^{2}, nên lề 2/||w|| rộng hơn. Nhờ đó mô hình giảm khả năng overfitting và ít nhạy cảm với ngoại lai. Lưu ý: đề gốc là dạng chọn một với đáp án \"giảm khả năng overfitting\"; ở đây đổi sang chọn nhiều vì cả hai ý đều đúng.",
       "ref": "final-exam-ML.pdf, tr.30"
     },
     {

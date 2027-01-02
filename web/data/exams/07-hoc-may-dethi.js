@@ -1180,7 +1180,7 @@ DATA.addExam({
     {
       "id": "e07-q32",
       "chapter": 6,
-      "type": "single",
+      "type": "multi",
       "level": 2,
       "tags": [
         "exam-07",
@@ -1193,12 +1193,12 @@ DATA.addExam({
         {
           "id": "a",
           "text": "giảm khả năng overfitting",
-          "why": "Về mặt toán học, giảm C cũng làm tăng điều chuẩn và giảm overfitting; tuy nhiên trong đề gốc (chọn 1 đáp án) phương án được chọn là b."
+          "why": "Đúng: giảm C làm giảm trọng số phạt vi phạm lề và ưu tiên cực tiểu hóa ||w||^{2}, lề rộng hơn nên giảm khả năng overfitting."
         },
         {
           "id": "b",
           "text": "ít nhạy cảm với ngoại lai (outliers)",
-          "why": "Đúng: khi C nhỏ, trọng số phạt đối với các biến bù ξ_{i} giảm đi nên các điểm ngoại lai ít kéo lệch siêu phẳng quyết định hơn."
+          "why": "Đúng: khi C nhỏ, các biến bù ξ_{i} bị phạt nhẹ hơn nên điểm ngoại lai ít kéo lệch siêu phẳng quyết định."
         },
         {
           "id": "c",
@@ -1211,10 +1211,12 @@ DATA.addExam({
           "why": "Sai: tăng C mới làm tăng khả năng overfitting; giảm C làm tăng bias (xu hướng underfitting)."
         }
       ],
+      "partial": true,
       "answer": [
-        "a"
+        "a",
+        "b"
       ],
-      "explanation": "Giảm C giảm mức phạt vi phạm lề, tăng độ rộng lề nên giúp giảm khả năng overfitting (đồng bộ với các đề khác; lưu ý phương án ít nhạy cảm với ngoại lai cũng là hệ quả đúng về mặt toán học khi đề là dạng chọn nhiều).",
+      "explanation": "Giảm C làm giảm mức phạt vi phạm lề và tăng vai trò của việc cực tiểu hóa ||w||^{2}, nên lề 2/||w|| rộng hơn. Nhờ đó mô hình giảm khả năng overfitting và ít nhạy cảm với ngoại lai. Lưu ý: đề gốc là dạng chọn một với đáp án \"giảm khả năng overfitting\"; ở đây đổi sang chọn nhiều vì cả hai ý đều đúng.",
       "ref": "Học-máy-Dethi.pdf, tr.39"
     },
     {

@@ -3022,7 +3022,7 @@ DATA.addExam({
     {
       "id": "e09-q078",
       "chapter": 6,
-      "type": "single",
+      "type": "multi",
       "level": 2,
       "tags": [
         "exam-09",
@@ -3040,12 +3040,12 @@ DATA.addExam({
         {
           "id": "b",
           "text": "giảm khả năng overfitting",
-          "why": "Đúng: giảm C giúp tăng độ rộng lề và giảm phạt các điểm vi phạm, từ đó giảm khả năng overfitting."
+          "why": "Đúng: giảm C làm giảm trọng số phạt vi phạm lề và ưu tiên cực tiểu hóa ||w||^{2}, lề rộng hơn nên giảm khả năng overfitting."
         },
         {
           "id": "c",
           "text": "ít nhạy cảm với ngoại lai (outliers)",
-          "why": "Cũng là hệ quả đúng về mặt lý thuyết khi giảm C, nhưng trong câu chọn một này đáp án chuẩn của ngân hàng đề là b (đối xứng với câu tăng C gây overfitting)."
+          "why": "Đúng: khi C nhỏ, các biến bù ξ_{i} bị phạt nhẹ hơn nên điểm ngoại lai ít kéo lệch siêu phẳng quyết định."
         },
         {
           "id": "d",
@@ -3053,10 +3053,12 @@ DATA.addExam({
           "why": "Sai: giảm C dẫn tới lề lớn hơn."
         }
       ],
+      "partial": true,
       "answer": [
-        "b"
+        "b",
+        "c"
       ],
-      "explanation": "Giảm C trong soft-margin SVM làm giảm trọng số phạt sai số ξ_{i} và ưu tiên cực tiểu hoá ‖w‖^{2} (tăng độ rộng lề), nhờ đó giảm khả năng overfitting (b). Lưu ý: phương án c ('ít nhạy cảm với ngoại lai') cũng đúng về bản chất kỹ thuật, nhưng câu hỏi ở dạng chọn một và đánh dấu chuẩn là b.",
+      "explanation": "Giảm C làm giảm mức phạt vi phạm lề và tăng vai trò của việc cực tiểu hóa ||w||^{2}, nên lề 2/||w|| rộng hơn. Nhờ đó mô hình giảm khả năng overfitting và ít nhạy cảm với ngoại lai. Lưu ý: đề gốc là dạng chọn một với đáp án \"giảm khả năng overfitting\"; ở đây đổi sang chọn nhiều vì cả hai ý đều đúng.",
       "ref": "ML_test.pdf, tr.32"
     },
     {
@@ -5319,7 +5321,7 @@ DATA.addExam({
     {
       "id": "e09-q135",
       "chapter": 6,
-      "type": "single",
+      "type": "multi",
       "level": 2,
       "tags": [
         "exam-09",
@@ -5332,12 +5334,12 @@ DATA.addExam({
         {
           "id": "a",
           "text": "giảm khả năng overfitting",
-          "why": "Giảm C làm giảm phạt vi phạm lề, tăng độ rộng lề (tăng hiệu chỉnh), giúp mô hình tổng quát hơn và giảm khả năng overfitting."
+          "why": "Đúng: giảm C làm giảm trọng số phạt vi phạm lề và ưu tiên cực tiểu hóa ||w||^{2}, lề rộng hơn nên giảm khả năng overfitting."
         },
         {
           "id": "b",
           "text": "ít nhạy cảm với ngoại lai (outliers)",
-          "why": "Về bản chất giảm C cũng làm mô hình ít nhạy cảm với ngoại lai hơn; tuy nhiên trong đề chọn 1 đáp án, phương án a (giảm overfitting) thường được chọn làm đáp án chính (xem ghi chú giải thích)."
+          "why": "Đúng: khi C nhỏ, các biến bù ξ_{i} bị phạt nhẹ hơn nên điểm ngoại lai ít kéo lệch siêu phẳng quyết định."
         },
         {
           "id": "c",
@@ -5350,10 +5352,12 @@ DATA.addExam({
           "why": "Sai: tăng C mới dễ gây overfitting, giảm C làm giảm overfitting."
         }
       ],
+      "partial": true,
       "answer": [
-        "a"
+        "a",
+        "b"
       ],
-      "explanation": "Trong soft-margin SVM, hằng số phạt C kiểm soát đánh đổi giữa độ rộng lề và lỗi vi phạm lề. Khi giảm C, mô hình phạt nhẹ các biến bù ξ_{i} hơn, cho phép lề rộng hơn nên giảm khả năng overfitting (đồng thời cũng ít nhạy cảm hơn với ngoại lai — đây là điểm hơi mơ hồ của câu hỏi chọn 1 phương án; dấu sửa đỏ trong ảnh chọn a).",
+      "explanation": "Giảm C làm giảm mức phạt vi phạm lề và tăng vai trò của việc cực tiểu hóa ||w||^{2}, nên lề 2/||w|| rộng hơn. Nhờ đó mô hình giảm khả năng overfitting và ít nhạy cảm với ngoại lai. Lưu ý: đề gốc là dạng chọn một với đáp án \"giảm khả năng overfitting\"; ở đây đổi sang chọn nhiều vì cả hai ý đều đúng.",
       "ref": "ML_test.pdf, tr.107"
     },
     {

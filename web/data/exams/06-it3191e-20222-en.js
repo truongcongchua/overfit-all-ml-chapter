@@ -835,7 +835,7 @@ DATA.addExam({
         {
           "id": "c",
           "text": "estimate the maximum likelihood of a model",
-          "why": "Đúng: MLE ước lượng giá trị hợp lý cực đại (và bộ tham số đạt cực đại hàm likelihood) của mô hình."
+          "why": "Sai: MLE tìm bộ tham số làm cực đại hàm khả năng P(D | θ); mục đích không phải là ước lượng giá trị khả năng cực đại của mô hình."
         },
         {
           "id": "d",
@@ -850,10 +850,9 @@ DATA.addExam({
       ],
       "partial": true,
       "answer": [
-        "c",
         "d"
       ],
-      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm tham số θ cực đại hóa hàm hợp lý P(D | θ), qua đó học mô hình từ tập huấn luyện (d) và ước lượng giá trị hợp lý cực đại của mô hình (c).",
+      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm bộ tham số θ cực đại hóa hàm khả năng P(D | θ), tức là dùng để học một mô hình từ tập huấn luyện. Lưu ý: cách viết \"ước lượng khả năng cực đại của một mô hình\" khá mập mờ; ở đây chấm là sai, thống nhất với các đề khác có cùng câu này.",
       "ref": "Machine Learning and Data Mining - 3/ml3.pdf, p.8"
     },
     {

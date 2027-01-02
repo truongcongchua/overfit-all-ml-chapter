@@ -396,13 +396,13 @@
       "stem": "Cực đại hoá khả năng (Maximum Likelihood estimation) có thể được sử dụng để",
       "options": [
         { "id": "a", "text": "thực hiện suy diễn hoặc phán đoán cho một ví dụ (quan sát)", "why": "Sai: MLE là nguyên lý ước lượng tham số từ tập dữ liệu huấn luyện, không phải quy tắc suy diễn/dự đoán cho một ví dụ mới (khi dự đoán ta dùng mô hình đã học hoặc quy tắc hậu nghiệm MAP)." },
-        { "id": "b", "text": "ước lượng khả năng cực đại của một mô hình", "why": "Đúng: MLE cực đại hóa hàm hợp lý L(θ; D) = P(D | θ), qua đó ước lượng giá trị khả năng cực đại của mô hình trên dữ liệu." },
+        { "id": "b", "text": "ước lượng khả năng cực đại của một mô hình", "why": "Sai: MLE tìm bộ tham số làm cực đại hàm khả năng P(D | θ); mục đích không phải là ước lượng giá trị khả năng cực đại của mô hình." },
         { "id": "c", "text": "suy diễn sự chính xác của một mô hình", "why": "Sai: độ chính xác của mô hình được đánh giá trên tập kiểm thử/validation, không suy diễn từ MLE." },
         { "id": "d", "text": "học một mô hình từ một tập huấn luyện", "why": "Đúng: MLE ước lượng bộ tham số θ_{MLE} = arg max_{θ} P(D | θ) để học mô hình xác suất từ tập huấn luyện." },
         { "id": "e", "text": "khám phá tri thức của một mô hình đã học", "why": "Sai: MLE không dùng để diễn giải hay khám phá tri thức từ mô hình đã huấn luyện sẵn." }
       ],
-      "answer": ["b", "d"],
-      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm bộ tham số θ cực đại hóa hàm khả năng P(D | θ), qua đó dùng để học một mô hình từ tập huấn luyện (d) và ước lượng khả năng cực đại của mô hình đó (b). Lưu ý: trong ảnh gốc tích xanh (a, b, d) kèm dấu '?', trong đó (a) bị tích thừa.",
+      "answer": ["d"],
+      "explanation": "Ước lượng hợp lý cực đại (MLE) tìm bộ tham số θ cực đại hóa hàm khả năng P(D | θ), tức là dùng để học một mô hình từ tập huấn luyện. Lưu ý: cách viết \"ước lượng khả năng cực đại của một mô hình\" khá mập mờ; ở đây chấm là sai, thống nhất với các đề khác có cùng câu này.",
       "ref": "final-exam-ML.pdf, tr.22"
     },
     {
@@ -530,18 +530,19 @@
       "id": "e08-q30",
       "source_no": "Câu 37",
       "page": 30,
-      "type": "single",
+      "type": "multi",
+      "partial": true,
       "level": 2,
       "tags": ["exam-08", "svm"],
       "stem": "Nhắc lại hàm mục tiêu của soft-margin SVM có dạng `||w||^{2} + C ∑_{i} ξ_{i}`. Giảm giá trị của C có thể dẫn đến",
       "options": [
         { "id": "a", "text": "tăng khả năng overfitting", "why": "Sai: tăng C (phạt nặng lỗi huấn luyện) mới làm tăng khả năng overfitting; giảm C làm giảm overfitting." },
-        { "id": "b", "text": "giảm khả năng overfitting", "why": "Đúng: giảm C làm giảm trọng số phạt sai số trên tập huấn luyện và ưu tiên tối đa hóa độ rộng lề 2/||w||, giúp mô hình đơn giản hơn và giảm overfitting." },
-        { "id": "c", "text": "ít nhạy cảm với ngoại lai (outliers)", "why": "Về mặt toán học, giảm C cũng làm mô hình ít nhạy cảm hơn với ngoại lai vì giảm phạt lên ξ_{i}; tuy nhiên trong câu chọn 1 này, đáp án trọng tâm về hiệu chỉnh là (b) giảm khả năng overfitting." },
+        { "id": "b", "text": "giảm khả năng overfitting", "why": "Đúng: giảm C làm giảm trọng số phạt vi phạm lề và ưu tiên cực tiểu hóa ||w||^{2}, lề rộng hơn nên giảm khả năng overfitting." },
+        { "id": "c", "text": "ít nhạy cảm với ngoại lai (outliers)", "why": "Đúng: khi C nhỏ, các biến bù ξ_{i} bị phạt nhẹ hơn nên điểm ngoại lai ít kéo lệch siêu phẳng quyết định." },
         { "id": "d", "text": "lề nhỏ hơn", "why": "Sai: giảm C ưu tiên cực tiểu hóa ||w||^{2} nên độ rộng lề 2/||w|| lớn hơn, không nhỏ hơn." }
       ],
-      "answer": ["b"],
-      "explanation": "Trong hàm mục tiêu ||w||^{2} + C · ∑_{i} ξ_{i}, giảm C làm giảm mức phạt đối với các vi phạm lề và nhấn mạnh vào cực tiểu hóa ||w||^{2} (tăng lề 2/||w||), nhờ đó giảm khả năng overfitting (b). Lưu ý: đề gốc thiết kế dạng chọn 1, dù về mặt lý thuyết (c) 'ít nhạy cảm với ngoại lai' cũng là hệ quả đúng khi giảm C.",
+      "answer": ["b", "c"],
+      "explanation": "Giảm C làm giảm mức phạt vi phạm lề và tăng vai trò của việc cực tiểu hóa ||w||^{2}, nên lề 2/||w|| rộng hơn. Nhờ đó mô hình giảm khả năng overfitting và ít nhạy cảm với ngoại lai. Lưu ý: đề gốc là dạng chọn một với đáp án \"giảm khả năng overfitting\"; ở đây đổi sang chọn nhiều vì cả hai ý đều đúng.",
       "ref": "final-exam-ML.pdf, tr.30"
     },
     {

@@ -1,6 +1,6 @@
 # Web ôn thi IT3190 – Nhập môn học máy và khai phá dữ liệu
 
-> **Trạng thái:** khung web và engine chạy được, đã có dữ liệu cả **14 bài**. Nội dung chỉ thêm sau khi blueprint của bài được duyệt ([AGENTS.md](../AGENTS.md)).
+> **Trạng thái:** khung web và engine chạy được, đã có dữ liệu cả **14 bài** và **9 bộ đề cũ** (392 câu, khoảng 175 câu khác nhau). Nội dung chỉ thêm sau khi blueprint của bài được duyệt ([AGENTS.md](../AGENTS.md)).
 
 ## Chạy thử
 Không cần cài đặt hay build: mở `web/index.html`, hoặc chạy server cục bộ từ thư mục gốc rồi mở <http://localhost:5173>:
@@ -11,7 +11,8 @@ Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web
 
 ## Chức năng
 - Kiến thức theo bài, kèm "Lỗi hay nhầm"; quiz lọc theo bài, mức độ, loại câu, nguồn.
-- 4 mức độ; luyện tập (đáp án ngay) hoặc kiểm tra (chấm cuối bài); thi thử 20 câu; ôn câu sai; đánh dấu; thống kê; tiếp tục bài làm dở.
+- 4 mức độ; luyện tập (đáp án ngay) hoặc kiểm tra (chấm cuối bài); thi thử 40 câu; ôn câu sai; đánh dấu; thống kê; giữ nhiều bài làm dở.
+- **Đề cũ:** làm trọn từng đề theo thứ tự gốc. **Trộn đề:** chọn nguồn, bài, số câu từng mức, khử câu trùng; xuất PDF, Markdown, JSON.
 - Tiến độ trong `localStorage`; sáng/tối; phím tắt `1`–`9`, `Enter`, `B`.
 
 ## Cấu trúc
@@ -19,15 +20,21 @@ Giao diện dùng [Tabler](https://tabler.io) 1.8.5 (MIT), lưu sẵn trong `web
 web/
   index.html
   css/style.css        phần bổ sung cho Tabler
-  vendor/tabler/       Tabler gốc, không sửa
+  css/orbit.css        bảng màu Orbit phủ lên Tabler
+  vendor/              Tabler, token Orbit, icon Phosphor; bản gốc, không sửa
   js/util.js           mini-markdown, tiện ích
   js/store.js          lưu tiến độ
   js/quiz-engine.js    chấm điểm, so khớp ô bảng, phiên làm bài
   js/renderers.js      hiển thị 6 loại câu
+  js/exporter.js       in và xuất đề
   js/app.js            router và màn hình
   data/_registry.js    sổ đăng ký dữ liệu
+  data/_figures.js     ảnh và bảng dùng chung
   data/chNN.js         dữ liệu từng bài (đủ 14 bài)
+  data/exams/*.js      đề cũ, sinh từ quiz-json/, không sửa tay
   tools/validate.js    kiểm schema và engine
+  tools/build-exams.js   sinh data/exams từ quiz-json
+  tools/check-exams.js   kiểm đề cũ
   tools/ml.js          hàm tính dùng chung cho script kiểm
   tools/check-slides.js  kiểm số liệu trên slide
   tools/check-ch01.js  kiểm đáp án Bài 1
@@ -85,6 +92,9 @@ Trường chung của câu: `id`, `type`, `level` (1–4), `tags`, `stem`, `code
 { id: 'ch08-tl1', type: 'scenario', essay: true, level: 4, stem: '...', parts: [ /* ... */ ], explanation: '...', ref: '...' }
 ```
 
+## Thêm hoặc sửa đề cũ
+Sửa file trong `quiz-json/`, chạy `node web/tools/build-exams.js`; đề mới thì thêm `<script>` vào `index.html`. Script tự đổi LaTeX sang `x_{i}`, suy ra bài từ `tags` và gán `dedupKey` cho câu trùng. Đáp án giữ thứ tự của đề gốc (`fixedOrder`) vì lời giải gọi đáp án bằng chữ cái. Câu kNN xếp vào Bài 7 và gắn nhãn "Ngoài slide" vì không có slide riêng.
+
 ### Ô bảng
 | `mode` | So khớp | Nhận |
 |---|---|---|
@@ -93,12 +103,13 @@ Trường chung của câu: `id`, `type`, `level` (1–4), `tags`, `stem`, `code
 | `num` | \|trả lời − đáp án\| ≤ `tol` (bắt buộc có `tol`) | `0.25`, `0,25`, `1/4`, `25%`, `-1e-3`; không nhận dấu ngăn hàng nghìn |
 
 ### Định dạng chữ
-`` `code` ``, `**đậm**`, `x_{i}`, `w^{(t+1)}`, khối ` ```python `, khối trơn ` ``` ` (vết chạy, ma trận), khối ` ```math ` (công thức riêng dòng, vẫn nhận `_{}` và `^{}`).
+`` `code` ``, `**đậm**`, `x_{i}`, `w^{(t+1)}`, khối ` ```python `, khối trơn ` ``` ` (vết chạy, ma trận), bảng Markdown `| a | b |`, khối ` ```math ` (công thức riêng dòng, vẫn nhận `_{}` và `^{}`).
 
 ## Kiểm tra
 ```bash
 node web/tools/validate.js
 node web/tools/check-slides.js
+node web/tools/check-exams.js
 node web/tools/_mau-check.js
 node web/tools/check-ch01.js
 node web/tools/check-ch02.js

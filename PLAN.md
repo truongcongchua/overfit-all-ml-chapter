@@ -60,4 +60,5 @@ Số câu: khung chung **18–25 câu/bài**; bài nhóm 1 ([04](docs/04-content
   - [x] Bài 5 (M2) · [x] Bài 6 (M2) · [x] Bài 13.1 (M2)
   - [x] Bài 2 (M1) · [x] Bài 1 (M1) · [x] Bài 11 (M6)
   - [ ] Tổng hợp liên bài từng module
+- [x] Đồng bộ khung web với bản IT3323 mới (đề cũ, trộn đề, xuất đề) và nạp 9 bộ đề cũ từ `quiz-json/`
 - [ ] C, D, E
